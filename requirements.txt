@@ -10,4 +10,5 @@ soundfile
 matplotlib
 
 torch
-torchaudio
+# torchaudio
+torchvggish
