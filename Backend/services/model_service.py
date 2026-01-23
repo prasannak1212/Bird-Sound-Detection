@@ -22,3 +22,14 @@ def run_inference(audio_np, sr=16000):
         embeddings = model(examples)
 
     return embeddings
+
+def aggregate_embeddings(embeddings):
+    """
+    Aggregate multiple embeddings into one.
+    """
+    return embeddings.mean(dim=0)
+
+import torch.nn.functional as F
+
+def cosine_similarity(a, b):
+    return F.cosine_similarity(a.unsqueeze(0), b.unsqueeze(0)).item()
