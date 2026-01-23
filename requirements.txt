@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+
+streamlit
+requests
+
+numpy
+librosa
+soundfile
+matplotlib
+
+torch
+torchaudio
