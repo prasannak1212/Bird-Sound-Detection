@@ -22,3 +22,40 @@ def pad_or_trim(audio: np.ndarray, sr:int):
         audio = np.pad(audio, (0, padding), mode="constant")
 
     return audio
+
+
+import librosa.display
+import matplotlib.pyplot as plt
+
+N_MELS = 128
+
+
+def generate_mel_spectrogram(audio, sr):
+    """
+    Convert audio waveform into a Mel spectrogram (log-scaled).
+    """
+    mel_spec = librosa.feature.melspectrogram(
+        y=audio,
+        sr=sr,
+        n_mels=N_MELS,
+        fmax=sr // 2
+    )
+
+    # Convert to log scale (dB)
+    mel_spec_db = librosa.power_to_db(mel_spec, ref=np.max)
+
+    return mel_spec_db
+
+def plot_spectrogram(mel_spec_db, sr):
+    plt.figure(figsize=(10, 4))
+    librosa.display.specshow(
+        mel_spec_db,
+        sr=sr,
+        x_axis="time",
+        y_axis="mel"
+    )
+    plt.colorbar(format="%+2.0f dB")
+    plt.title("Mel Spectrogram")
+    plt.tight_layout()
+    plt.show()
+
